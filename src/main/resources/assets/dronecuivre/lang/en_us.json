@@ -1,0 +1,19 @@
+{
+	"config.jade.plugin_dronecuivre.tour": "Copper Drone: next route",
+	"jade.dronecuivre.next_tour": "Next route: %s",
+	"jade.dronecuivre.on_tour": "On its route",
+	"jade.dronecuivre.no_route": "No route: it needs a chest to empty and a drop-off",
+	"entity.dronecuivre.copper_drone": "Copper Drone",
+	"item.dronecuivre.copper_drone": "Copper Drone",
+	"item.dronecuivre.drone_remote": "Drone Remote",
+	"message.dronecuivre.linked": "Remote linked to this drone",
+	"message.dronecuivre.not_linked": "Right-click a drone first to link the remote",
+	"message.dronecuivre.drone_missing": "Drone not found: too far away, or it no longer exists",
+	"message.dronecuivre.source_added": "Chest added to the route (%s to empty)",
+	"message.dronecuivre.source_removed": "Chest removed from the route (%s to empty)",
+	"message.dronecuivre.depot_added": "Copper chest added to the drop-offs (%s)",
+	"message.dronecuivre.depot_removed": "Copper chest removed from the drop-offs (%s)",
+	"message.dronecuivre.summary": "Route: %s chest(s) to empty, %s drop-off(s), leaving in %s:%s",
+	"message.dronecuivre.tour_started": "The drone is starting its route",
+	"message.dronecuivre.tour_impossible": "It needs at least one chest to empty and one copper chest as a drop-off"
+}

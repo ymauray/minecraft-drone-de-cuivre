@@ -1,0 +1,19 @@
+{
+	"config.jade.plugin_dronecuivre.tour": "Drone de cuivre : prochaine tournée",
+	"jade.dronecuivre.next_tour": "Prochaine tournée : %s",
+	"jade.dronecuivre.on_tour": "En tournée",
+	"jade.dronecuivre.no_route": "Pas de tournée : il faut un coffre à vider et un dépôt",
+	"entity.dronecuivre.copper_drone": "Drone de cuivre",
+	"item.dronecuivre.copper_drone": "Drone de cuivre",
+	"item.dronecuivre.drone_remote": "Télécommande de drone",
+	"message.dronecuivre.linked": "Télécommande liée à ce drone",
+	"message.dronecuivre.not_linked": "Faites d'abord un clic droit sur un drone pour lier la télécommande",
+	"message.dronecuivre.drone_missing": "Drone introuvable : trop loin, ou il n'existe plus",
+	"message.dronecuivre.source_added": "Coffre ajouté à la tournée (%s à vider)",
+	"message.dronecuivre.source_removed": "Coffre retiré de la tournée (%s à vider)",
+	"message.dronecuivre.depot_added": "Coffre de cuivre ajouté aux dépôts (%s)",
+	"message.dronecuivre.depot_removed": "Coffre de cuivre retiré des dépôts (%s)",
+	"message.dronecuivre.summary": "Tournée : %s coffre(s) à vider, %s dépôt(s), départ dans %s:%s",
+	"message.dronecuivre.tour_started": "Le drone part en tournée",
+	"message.dronecuivre.tour_impossible": "Il faut au moins un coffre à vider et un coffre de cuivre comme dépôt"
+}

@@ -1,0 +1,51 @@
+# Drone de cuivre
+
+Mod Fabric pour Minecraft 26.3. Un drone de cuivre fait la tournée de vos coffres et rapporte tout leur contenu dans des coffres de cuivre. Les golems de cuivre peuvent ensuite trier ces coffres, comme d'habitude.
+
+Il a été pensé pour vider les coffres que les golems fermiers remplissent dans les champs, mais il marche avec n'importe quel coffre.
+
+## Fabrication
+
+| Objet | Recette |
+| --- | --- |
+| Drone de cuivre | 4 lingots de cuivre aux coins, un coffre au centre, une poudre de redstone de chaque côté du coffre |
+| Télécommande de drone | Un paratonnerre, un lingot de cuivre et une poudre de redstone, l'un au-dessus de l'autre |
+
+## Utilisation
+
+1. Posez le drone avec un clic droit sur un bloc.
+2. Faites un clic droit sur le drone avec la télécommande. Elle se met à briller : elle est liée à ce drone.
+3. Faites un clic droit avec la télécommande sur chaque coffre à vider. Ils entrent dans la tournée.
+4. Faites un clic droit avec la télécommande sur un ou plusieurs coffres de cuivre. Ils deviennent ses dépôts.
+
+Un second clic droit sur un coffre le retire. Tant que vous tenez la télécommande, des particules vertes marquent les coffres à vider et des particules orange marquent les dépôts.
+
+Le drone part en tournée toutes les 2 minutes de jeu. Il vide chaque coffre dans sa soute (27 cases), puis range tout dans les dépôts en commençant par le premier. Si sa soute est pleine en cours de route, il va d'abord la vider, puis il revient. Entre deux tournées, il attend au-dessus du premier dépôt.
+
+Autres commandes :
+
+- Clic droit dans le vide avec la télécommande : le résumé de la tournée et le temps avant le prochain départ.
+- Clic droit sur le drone avec sa télécommande : départ immédiat.
+- Un coup, ou un clic droit accroupi avec la main vide : on récupère le drone. Le contenu de sa soute tombe au sol.
+
+## Bon à savoir
+
+- Le drone vole par-dessus les bâtiments et le relief. Près du but, il cherche son chemin et passe par les portes ouvertes et les fenêtres. S'il est vraiment bloqué, il traverse les blocs.
+- Seul un joueur peut le récupérer. Les monstres, le feu et les chutes ne lui font rien.
+- Il ne vole que dans les chunks chargés. Restez à portée de la tournée (distance de simulation) pour qu'il travaille.
+- Avec Jade, l'infobulle du drone affiche le temps avant la prochaine tournée (ou « En tournée »). Jade reste facultatif.
+- Si tous les dépôts sont pleins, il garde le reste dans sa soute et réessaie à la tournée suivante.
+
+## Compilation
+
+Il faut Java 25.
+
+```sh
+./gradlew build
+```
+
+Le jar se trouve dans `build/libs/`. Les textures sont générées par `java tools/Textures.java src/main/resources/assets/dronecuivre`.
+
+## Licence
+
+CC0-1.0

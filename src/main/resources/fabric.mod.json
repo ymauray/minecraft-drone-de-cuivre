@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "dronecuivre",
+	"version": "${version}",
+	"name": "Drone de cuivre",
+	"description": "Ajoute un drone de cuivre qui fait la tournée de vos coffres et rapporte tout dans des coffres de cuivre, où les golems de cuivre peuvent trier. Une télécommande le lie à ses coffres.",
+	"authors": [
+		"Yannick"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/dronecuivre/icon.png",
+	"environment": "*",
+	"depends": {
+		"fabricloader": ">=0.20.0",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"entrypoints": {
+		"main": [
+			"fr.dronecuivre.DroneCuivre"
+		],
+		"client": [
+			"fr.dronecuivre.DroneCuivreClient"
+		],
+		"jade": [
+			"fr.dronecuivre.compat.JadePlugin"
+		]
+	},
+	"suggests": {
+		"jade": "*"
+	}
+}

@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"C C",
+		"RHR",
+		"C C"
+	],
+	"key": {
+		"C": "minecraft:copper_ingot",
+		"R": "minecraft:redstone",
+		"H": "minecraft:chest"
+	},
+	"result": {
+		"id": "dronecuivre:copper_drone",
+		"count": 1
+	}
+}
