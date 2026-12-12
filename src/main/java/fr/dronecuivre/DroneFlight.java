@@ -15,8 +15,9 @@ import org.jspecify.annotations.Nullable;
  *       comme l'allay : il contourne les obstacles, passe les portes ouvertes et les fenêtres.</li>
  *   <li>Plus loin, il vise une étape à {@link #STEP} blocs dans la direction du but, à une altitude
  *       de croisière qui passe au-dessus du relief et des bâtiments, puis la suivante, etc.</li>
- *   <li>S'il ne progresse plus (enfermé, chemin introuvable), il passe en vol direct et traverse
- *       les blocs jusqu'au but : il finit toujours par arriver.</li>
+ *   <li>S'il ne progresse plus (coincé, chemin introuvable), il traverse les blocs en ligne droite
+ *       pendant {@link #DIRECT_BURST} ticks, vers son étape, puis reprend un vol normal dès qu'il est
+ *       à l'air libre : il finit toujours par arriver, sans passer tout le trajet à travers les murs.</li>
  * </ul>
  */
 final class DroneFlight {
@@ -27,6 +28,8 @@ final class DroneFlight {
 	private static final double SPEED = 1.2;
 	/** Vitesse du vol direct, en blocs par tick. */
 	private static final double DIRECT_SPEED = 0.35;
+	/** Durée minimale d'une traversée de blocs, en ticks (une douzaine de blocs). */
+	private static final int DIRECT_BURST = 35;
 	/** Tous les combien de ticks on vérifie qu'il se rapproche du but. */
 	private static final int PROGRESS_CHECK = 100;
 	/** Il doit avoir gagné au moins ça entre deux vérifications. */
@@ -37,8 +40,11 @@ final class DroneFlight {
 	private @Nullable Vec3 goal;
 	private @Nullable Vec3 waypoint;
 	private boolean direct;
+	private int directTicks;
 	/** Pas de chemin vers l'étape : il y va tout droit, en restant arrêté par les blocs. */
 	private boolean straight;
+	/** L'étape a été choisie sous un toit, à sa hauteur : à recalculer dès qu'il voit le ciel. */
+	private boolean lowWaypoint;
 	private int ticksSinceCheck;
 	private double distanceAtCheck;
 
@@ -53,12 +59,13 @@ final class DroneFlight {
 		}
 		double distance = drone.position().distanceTo(target);
 		if (direct) {
-			flyDirect(target, distance);
+			tickDirect(level, target, distance);
 			return;
 		}
 		if (++ticksSinceCheck >= PROGRESS_CHECK) {
 			if (distanceAtCheck - distance < MIN_PROGRESS) {
-				direct = true; // bloqué : il traversera
+				direct = true; // coincé : il traverse quelques blocs
+				directTicks = DIRECT_BURST;
 				drone.getNavigation().stop();
 				return;
 			}
@@ -74,9 +81,33 @@ final class DroneFlight {
 			straight = false;
 			waypoint = null;
 		}
+		if (lowWaypoint && waypoint != null && level.canSeeSky(drone.blockPosition().above())) {
+			waypoint = null; // sorti : il peut monter à l'altitude de croisière
+			straight = false;
+		}
 		if (waypoint == null || drone.getNavigation().isDone()) {
 			waypoint = nextWaypoint(level, target);
 			straight = !drone.getNavigation().moveTo(waypoint.x, waypoint.y, waypoint.z, SPEED);
+		}
+	}
+
+	/** Traversée : vers l'étape en cours (ou le but), jusqu'à la fin du délai et à l'air libre. */
+	private void tickDirect(ServerLevel level, Vec3 target, double distance) {
+		Vec3 aim = waypoint != null && !straight ? waypoint : target;
+		double toAim = drone.position().distanceTo(aim);
+		if (aim != target && toAim < 1.0) {
+			waypoint = null; // étape atteinte : on continue vers le but
+			aim = target;
+			toAim = distance;
+		}
+		flyDirect(aim, toAim);
+		if (--directTicks <= 0 && level.noCollision(drone)) {
+			direct = false;
+			drone.noPhysics = false;
+			waypoint = null;
+			straight = false;
+			ticksSinceCheck = 0;
+			distanceAtCheck = distance;
 		}
 	}
 
@@ -104,7 +135,7 @@ final class DroneFlight {
 		drone.getNavigation().stop();
 	}
 
-	/** Le but s'il est proche, sinon une étape sur le chemin, à l'altitude de croisière. */
+	/** Le but s'il est proche, sinon une étape sur le chemin, à l'altitude de croisière (dehors). */
 	private Vec3 nextWaypoint(ServerLevel level, Vec3 target) {
 		Vec3 here = drone.position();
 		double dx = target.x - here.x;
@@ -116,7 +147,11 @@ final class DroneFlight {
 		double k = STEP / horizontal;
 		double x = here.x + dx * k;
 		double z = here.z + dz * k;
-		return new Vec3(x, cruiseAltitude(level, here, target), z);
+		// Sous un toit, l'étape reste à sa hauteur : le chemin passe alors par la porte ou la fenêtre
+		// au lieu de buter contre le plafond. Il prendra de l'altitude une fois dehors.
+		lowWaypoint = !level.canSeeSky(drone.blockPosition().above());
+		double y = lowWaypoint ? here.y : cruiseAltitude(level, here, target);
+		return new Vec3(x, y, z);
 	}
 
 	/** Assez haut pour passer au-dessus de tout ce qu'il y a entre ici et le but (parties chargées). */
