@@ -1,5 +1,10 @@
 # Drone de cuivre
 
+[![CI](https://github.com/ymauray/minecraft-drone-stockage/actions/workflows/ci.yml/badge.svg)](https://github.com/ymauray/minecraft-drone-stockage/actions/workflows/ci.yml)
+[![Licence : CC0 1.0](https://img.shields.io/badge/licence-CC0%201.0-blue)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/ymauray/minecraft-drone-stockage)](https://github.com/ymauray/minecraft-drone-stockage/releases)
+[![repocheck](https://img.shields.io/badge/repocheck%201.3.0-100%2F100-brightgreen)](https://github.com/ymauray/repocheck)
+
 Mod Fabric pour Minecraft 26.3. Un drone de cuivre fait la tournée de vos coffres et rapporte tout leur contenu dans des coffres de cuivre. Les golems de cuivre peuvent ensuite trier ces coffres, comme d'habitude.
 
 Il a été pensé pour vider les coffres que les golems fermiers remplissent dans les champs, mais il marche avec n'importe quel coffre.
@@ -36,6 +41,14 @@ Autres commandes :
 - Avec Jade, l'infobulle du drone affiche le temps avant la prochaine tournée (ou « En tournée »). Jade reste facultatif.
 - Si tous les dépôts sont pleins, il garde le reste dans sa soute et interrompt la tournée. La suivante reprend au coffre d'après : un coffre toujours plein en tête de liste n'empêche pas de vider les autres.
 
+## Installation
+
+Il faut **Fabric Loader 0.20** ou plus récent et **Fabric API**, pour Minecraft **26.3**. [Jade](https://modrinth.com/mod/jade) est facultatif. Le mod ajoute une créature : il s'installe sur le client et, en multijoueur, aussi sur le serveur.
+
+Téléchargez le jar `dronecuivre-X.Y.Z+26.3.jar` (pas le `-sources`) sur la [page des releases](https://github.com/ymauray/minecraft-drone-stockage/releases) et placez-le dans le dossier `mods` de votre instance.
+
+Le mod est traduit en français et en anglais.
+
 ## Compilation
 
 Il faut Java 25.
@@ -44,8 +57,29 @@ Il faut Java 25.
 ./gradlew build
 ```
 
-Le jar se trouve dans `build/libs/`. Les textures sont générées par `java tools/Textures.java src/main/resources/assets/dronecuivre`.
+Le jar se trouve dans `build/libs/`, par exemple `dronecuivre-1.0.0+26.3.jar` : la version du mod, puis celle de Minecraft visée.
+
+## Intégration continue et releases
+
+- **CI** (`.github/workflows/ci.yml`) : à chaque push sur `main` et à chaque pull request, GitHub Actions compile le mod avec `./gradlew build` sous Java 25 et garde le jar en artefact. Les tests en jeu (un serveur lancé avec `./gradlew runServer`) se font à la main : la CI ne les lance pas.
+- **Release** (`.github/workflows/release.yml`) : pousser un tag `vX.Y.Z` compile le mod et crée la release GitHub avec les jars joints. Le tag doit correspondre à `version` dans `gradle.properties`, sans le suffixe de Minecraft : `v1.0.0` publie `dronecuivre-1.0.0+26.3.jar`.
+- **Modrinth** : la publication sur Modrinth est manuelle, hors de ce dépôt. Le texte de la page est dans [`docs/modrinth.md`](docs/modrinth.md). La procédure complète est dans [« Publier une version »](CONTRIBUTING.md#publier-une-version).
+- **Dependabot** propose chaque semaine les mises à jour de Gradle et des actions.
+
+## Textures
+
+Toutes les textures sont dessinées par programme, sans partir d'aucune image du jeu : le modèle du drone et sa couche lumineuse, les deux objets et l'icône du mod. Pour les régénérer :
+
+```sh
+java tools/Textures.java src/main/resources/assets/dronecuivre docs
+```
+
+Le second argument, facultatif, écrit aussi `docs/icon-512.png` : l'icône agrandie sans lissage, pour la page Modrinth.
+
+## Contribuer
+
+Les contributions sont les bienvenues : voir [CONTRIBUTING.md](CONTRIBUTING.md). Pour une question ou une idée, passez par les [Discussions](https://github.com/ymauray/minecraft-drone-stockage/discussions).
 
 ## Licence
 
-CC0-1.0
+[CC0 1.0](LICENSE).

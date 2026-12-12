@@ -7,6 +7,11 @@
 	"authors": [
 		"Yannick"
 	],
+	"contact": {
+		"homepage": "https://github.com/ymauray/minecraft-drone-stockage",
+		"sources": "https://github.com/ymauray/minecraft-drone-stockage",
+		"issues": "https://github.com/ymauray/minecraft-drone-stockage/issues"
+	},
 	"license": "CC0-1.0",
 	"icon": "assets/dronecuivre/icon.png",
 	"environment": "*",

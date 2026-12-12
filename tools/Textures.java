@@ -8,7 +8,8 @@ import javax.imageio.ImageIO;
  * la texture du modèle (64 × 32), les deux objets (16 × 16) et l'icône du mod.
  * Le découpage de la texture suit {@code CopperDroneModel} (texOffs de chaque boîte).
  *
- * Usage : java tools/Textures.java src/main/resources/assets/dronecuivre
+ * Usage : java tools/Textures.java src/main/resources/assets/dronecuivre [docs]
+ * Avec le second argument, écrit aussi l'icône en 512 × 512 dans ce dossier (icon-512.png), pour la page Modrinth.
  */
 public class Textures {
 	// Cuivre, du plus sombre au plus clair.
@@ -43,6 +44,9 @@ public class Textures {
 		write(droneItem(), new File(assets, "textures/item/copper_drone.png"));
 		write(remoteItem(), new File(assets, "textures/item/drone_remote.png"));
 		write(scale(droneItem(), 8), new File(assets, "icon.png"));
+		if (args.length > 1) {
+			write(scale(droneItem(), 32), new File(args[1], "icon-512.png"));
+		}
 	}
 
 	// ---------------------------------------------------------------- modèle

@@ -1,0 +1,16 @@
+name: Proposer une idée / Feature request
+description: Un nouveau réglage, un nouveau comportement... / A new setting, a new behavior...
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: L'idée / The idea
+      description: Ce que le drone devrait faire, et pourquoi. / What the drone should do, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Détails / Details
+      description: Comment ça marcherait en jeu : fabrication, télécommande, cas particuliers. / How it would work in game: crafting, remote, edge cases.
