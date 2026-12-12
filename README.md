@@ -34,7 +34,7 @@ Autres commandes :
 - Seul un joueur peut le récupérer. Les monstres, le feu et les chutes ne lui font rien.
 - Il ne vole que dans les chunks chargés. Restez à portée de la tournée (distance de simulation) pour qu'il travaille.
 - Avec Jade, l'infobulle du drone affiche le temps avant la prochaine tournée (ou « En tournée »). Jade reste facultatif.
-- Si tous les dépôts sont pleins, il garde le reste dans sa soute et réessaie à la tournée suivante.
+- Si tous les dépôts sont pleins, il garde le reste dans sa soute et interrompt la tournée. La suivante reprend au coffre d'après : un coffre toujours plein en tête de liste n'empêche pas de vider les autres.
 
 ## Compilation
 

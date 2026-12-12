@@ -39,7 +39,13 @@ public final class DroneTour {
 
 	private Step step = Step.IDLE;
 	private int cooldown = FIRST_DELAY;
-	/** Rang du coffre à vider en cours dans la tournée. */
+	/**
+	 * Rang, dans la liste, du premier coffre de la tournée. Une tournée interrompue (dépôts pleins)
+	 * reprendra au coffre suivant celui où elle s'est arrêtée : un coffre toujours plein en tête de liste
+	 * n'empêche pas de vider les autres.
+	 */
+	private int startIndex;
+	/** Nombre de coffres déjà vidés pendant cette tournée ; le coffre en cours est le suivant. */
 	private int sourceIndex;
 	/** Rang du dépôt essayé en ce moment. */
 	private int depotIndex;
@@ -83,7 +89,7 @@ public final class DroneTour {
 		}
 		switch (step) {
 			case IDLE -> tickIdle(level);
-			case TO_SOURCE -> tickTravel(level, drone.getSources(), sourceIndex);
+			case TO_SOURCE -> tickTravel(level, drone.getSources(), currentSource());
 			case TO_DEPOT -> tickTravel(level, drone.getDepots(), depotIndex);
 		}
 	}
@@ -200,6 +206,12 @@ public final class DroneTour {
 		}
 	}
 
+	/** Le rang dans la liste du coffre à vider en cours, en partant de {@link #startIndex}. */
+	private int currentSource() {
+		int size = drone.getSources().size();
+		return size == 0 ? 0 : (startIndex + sourceIndex) % size;
+	}
+
 	/** Décide où aller après avoir vidé un coffre ou rempli un dépôt. */
 	private void afterVisit(ServerLevel level) {
 		boolean cargoEmpty = drone.getCargo().isEmpty();
@@ -208,7 +220,7 @@ public final class DroneTour {
 				nextLeg();
 				return;
 			}
-			Container container = containerAt(level, drone.getSources().get(sourceIndex));
+			Container container = containerAt(level, drone.getSources().get(currentSource()));
 			if (container != null && !container.isEmpty() && isCargoFull()) {
 				step = Step.TO_DEPOT; // soute pleine : décharger, puis revenir finir ce coffre
 				depotIndex = 0;
@@ -226,9 +238,10 @@ public final class DroneTour {
 		}
 		depotIndex++;
 		if (depotIndex >= drone.getDepots().size()) {
-			// Tous les dépôts sont pleins : on garde le reste, on abandonne la tournée.
+			// Tous les dépôts sont pleins : on garde le reste, on abandonne la tournée,
+			// et la prochaine commencera au coffre suivant celui-ci.
 			level.sendParticles(ParticleTypes.ANGRY_VILLAGER, drone.getX(), drone.getY() + 0.5, drone.getZ(), 3, 0.3, 0.2, 0.3, 0.0);
-			finish();
+			abandon();
 		}
 	}
 
@@ -243,11 +256,27 @@ public final class DroneTour {
 			if (depotIndex < drone.getDepots().size()) {
 				step = Step.TO_DEPOT;
 			} else {
-				finish();
+				abandon();
 			}
 		} else {
 			finish();
 		}
+	}
+
+	/** Tournée interrompue : la suivante commencera au coffre d'après celui en cours. */
+	private void abandon() {
+		int size = drone.getSources().size();
+		startIndex = size == 0 ? 0 : (startIndex + sourceIndex + 1) % size;
+		finish();
+	}
+
+	/** Le rang du premier coffre de la prochaine tournée, pour la sauvegarde. */
+	public int getStartIndex() {
+		return startIndex;
+	}
+
+	void setStartIndex(int index) {
+		this.startIndex = Math.max(0, index);
 	}
 
 	private void finish() {

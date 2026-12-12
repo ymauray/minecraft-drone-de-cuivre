@@ -366,6 +366,7 @@ public class CopperDrone extends PathfinderMob implements ContainerUser {
 			output.store("dronecuivre_home", BlockPos.CODEC, home);
 		}
 		output.putInt("dronecuivre_cooldown", tour.getCooldown());
+		output.putInt("dronecuivre_start", tour.getStartIndex());
 	}
 
 	@Override
@@ -378,5 +379,6 @@ public class CopperDrone extends PathfinderMob implements ContainerUser {
 		depots.addAll(input.read("dronecuivre_depots", BlockPos.CODEC.listOf()).orElse(List.of()));
 		home = input.read("dronecuivre_home", BlockPos.CODEC).orElse(null);
 		tour.setCooldown(input.getIntOr("dronecuivre_cooldown", DroneTour.TOUR_INTERVAL));
+		tour.setStartIndex(input.getIntOr("dronecuivre_start", 0));
 	}
 }
