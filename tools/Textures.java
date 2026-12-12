@@ -22,12 +22,24 @@ public class Textures {
 	static final int EYE = 0x151a1f;
 	static final int LENS = 0x4fe3ff;
 	static final int LED = 0xff4a3d;
+	// Feux de position sur les flancs.
+	static final int[] LAMP = {0xffb347, 0xffc861, 0xffd98a};
+
+	/** Les pixels qui brillent dans le noir (flancs, œil, diode), recopiés dans la texture lumineuse. */
+	static final int[][] GLOWING = {
+			{1, 7}, {2, 7}, {3, 7}, {4, 7},     // flanc droit du boîtier, rangée du milieu
+			{13, 7}, {14, 7}, {15, 7}, {16, 7}, // flanc gauche
+			{25, 1}, {26, 1},                   // œil
+			{8, 5}, {9, 5},                     // diode
+	};
 
 	static final Random RANDOM = new Random(26_3);
 
 	public static void main(String[] args) throws Exception {
 		File assets = new File(args[0]);
-		write(entity(), new File(assets, "textures/entity/copper_drone.png"));
+		BufferedImage entity = entity();
+		write(entity, new File(assets, "textures/entity/copper_drone.png"));
+		write(glow(entity), new File(assets, "textures/entity/copper_drone_glow.png"));
 		write(droneItem(), new File(assets, "textures/item/copper_drone.png"));
 		write(remoteItem(), new File(assets, "textures/item/drone_remote.png"));
 		write(scale(droneItem(), 8), new File(assets, "icon.png"));
@@ -67,6 +79,11 @@ public class Textures {
 		// Œil : une lentille au centre de la face avant (u+d, v+d) = (25, 1), 2 × 1.
 		set(img, 25, 1, LENS);
 		set(img, 26, 1, 0x1e8fb0);
+		// Flancs : des feux de position ambrés.
+		for (int x = 1; x <= 4; x++) {
+			set(img, x, 7, LAMP[x % 2 == 0 ? 1 : 2]);
+			set(img, 12 + x, 7, LAMP[x % 2 == 0 ? 1 : 2]);
+		}
 		// Soute : des sangles plus sombres.
 		for (int y = 9; y < 15; y++) {
 			set(img, 1, y, VERDIGRIS[0]);
@@ -99,6 +116,15 @@ public class Textures {
 				set(img, x0 + x, y0 + y, color);
 			}
 		}
+	}
+
+	/** La texture lumineuse : transparente, sauf les pixels de {@link #GLOWING}, copiés de la texture du modèle. */
+	static BufferedImage glow(BufferedImage entity) {
+		BufferedImage img = new BufferedImage(entity.getWidth(), entity.getHeight(), BufferedImage.TYPE_INT_ARGB);
+		for (int[] p : GLOWING) {
+			img.setRGB(p[0], p[1], entity.getRGB(p[0], p[1]));
+		}
+		return img;
 	}
 
 	// ---------------------------------------------------------------- objets
