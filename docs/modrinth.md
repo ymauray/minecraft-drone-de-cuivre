@@ -51,7 +51,7 @@ The mod is translated into English and French.
 
 ## License
 
-[CC0 1.0](https://github.com/ymauray/minecraft-drone-stockage/blob/main/LICENSE): do whatever you like with it. All textures are original, drawn by a script included in the [source code](https://github.com/ymauray/minecraft-drone-stockage).
+[CC0 1.0](https://github.com/ymauray/minecraft-drone-de-cuivre/blob/main/LICENSE): do whatever you like with it. All textures are original, drawn by a script included in the [source code](https://github.com/ymauray/minecraft-drone-de-cuivre).
 
 ---
 
@@ -108,4 +108,4 @@ Le mod est traduit en français et en anglais.
 
 ## Licence
 
-[CC0 1.0](https://github.com/ymauray/minecraft-drone-stockage/blob/main/LICENSE) : faites-en ce que vous voulez. Toutes les textures sont originales, dessinées par un script inclus dans le [code source](https://github.com/ymauray/minecraft-drone-stockage).
+[CC0 1.0](https://github.com/ymauray/minecraft-drone-de-cuivre/blob/main/LICENSE) : faites-en ce que vous voulez. Toutes les textures sont originales, dessinées par un script inclus dans le [code source](https://github.com/ymauray/minecraft-drone-de-cuivre).

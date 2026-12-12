@@ -1,8 +1,8 @@
 # Drone de cuivre
 
-[![CI](https://github.com/ymauray/minecraft-drone-stockage/actions/workflows/ci.yml/badge.svg)](https://github.com/ymauray/minecraft-drone-stockage/actions/workflows/ci.yml)
+[![CI](https://github.com/ymauray/minecraft-drone-de-cuivre/actions/workflows/ci.yml/badge.svg)](https://github.com/ymauray/minecraft-drone-de-cuivre/actions/workflows/ci.yml)
 [![Licence : CC0 1.0](https://img.shields.io/badge/licence-CC0%201.0-blue)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/ymauray/minecraft-drone-stockage)](https://github.com/ymauray/minecraft-drone-stockage/releases)
+[![Release](https://img.shields.io/github/v/release/ymauray/minecraft-drone-de-cuivre)](https://github.com/ymauray/minecraft-drone-de-cuivre/releases)
 [![repocheck](https://img.shields.io/badge/repocheck%201.3.0-100%2F100-brightgreen)](https://github.com/ymauray/repocheck)
 
 Mod Fabric pour Minecraft 26.3. Un drone de cuivre fait la tournée de vos coffres et rapporte tout leur contenu dans des coffres de cuivre. Les golems de cuivre peuvent ensuite trier ces coffres, comme d'habitude.
@@ -45,7 +45,7 @@ Autres commandes :
 
 Il faut **Fabric Loader 0.20** ou plus récent et **Fabric API**, pour Minecraft **26.3**. [Jade](https://modrinth.com/mod/jade) est facultatif. Le mod ajoute une créature : il s'installe sur le client et, en multijoueur, aussi sur le serveur.
 
-Téléchargez le jar `dronecuivre-X.Y.Z+26.3.jar` (pas le `-sources`) sur la [page des releases](https://github.com/ymauray/minecraft-drone-stockage/releases) et placez-le dans le dossier `mods` de votre instance.
+Téléchargez le jar `dronecuivre-X.Y.Z+26.3.jar` (pas le `-sources`) sur la [page des releases](https://github.com/ymauray/minecraft-drone-de-cuivre/releases) et placez-le dans le dossier `mods` de votre instance.
 
 Le mod est traduit en français et en anglais.
 
@@ -78,7 +78,7 @@ Le second argument, facultatif, écrit aussi `docs/icon-512.png` : l'icône agra
 
 ## Contribuer
 
-Les contributions sont les bienvenues : voir [CONTRIBUTING.md](CONTRIBUTING.md). Pour une question ou une idée, passez par les [Discussions](https://github.com/ymauray/minecraft-drone-stockage/discussions).
+Les contributions sont les bienvenues : voir [CONTRIBUTING.md](CONTRIBUTING.md). Pour une question ou une idée, passez par les [Discussions](https://github.com/ymauray/minecraft-drone-de-cuivre/discussions).
 
 ## Licence
 

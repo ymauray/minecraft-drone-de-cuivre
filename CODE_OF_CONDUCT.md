@@ -36,7 +36,7 @@ Ce code de conduite s'applique à la fois au sein des espaces du projet ainsi qu
 
 ## Application
 
-Les cas de comportements abusifs, harcelants ou tout autre comportement inacceptables peuvent être signalés aux dirigeant·e·s de la communauté responsables de l'application du code de conduite par un message privé : utilisez le [signalement privé de GitHub](https://github.com/ymauray/minecraft-drone-stockage/security/advisories/new) ou contactez le mainteneur, [@ymauray](https://github.com/ymauray), depuis son profil GitHub.
+Les cas de comportements abusifs, harcelants ou tout autre comportement inacceptables peuvent être signalés aux dirigeant·e·s de la communauté responsables de l'application du code de conduite par un message privé : utilisez le [signalement privé de GitHub](https://github.com/ymauray/minecraft-drone-de-cuivre/security/advisories/new) ou contactez le mainteneur, [@ymauray](https://github.com/ymauray), depuis son profil GitHub.
 Toutes les plaintes seront examinées et feront l'objet d'une enquête rapide et équitable.
 
 Tou·te·s les dirigeant·e·s de la communauté sont tenu·e·s de respecter la vie privée et la sécurité des personnes ayant signalé un incident.

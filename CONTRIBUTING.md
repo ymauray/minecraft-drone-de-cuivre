@@ -4,7 +4,7 @@ Merci de vous intéresser au Drone de cuivre ! Ce document résume comment propo
 
 ## Avant de commencer
 
-Pour une nouvelle fonctionnalité ou un changement important, ouvrez d'abord une issue ou une [discussion](https://github.com/ymauray/minecraft-drone-stockage/discussions) pour en parler avec le mainteneur.
+Pour une nouvelle fonctionnalité ou un changement important, ouvrez d'abord une issue ou une [discussion](https://github.com/ymauray/minecraft-drone-de-cuivre/discussions) pour en parler avec le mainteneur.
 
 ## Environnement de développement
 
@@ -47,7 +47,7 @@ Réservé au mainteneur. `main` est protégée : chaque changement de fichier pa
    git tag v1.1.0 && git push origin v1.1.0
    ```
 
-   Le workflow `release.yml` compile le mod et crée la [release GitHub](https://github.com/ymauray/minecraft-drone-stockage/releases) avec le jar, par exemple `dronecuivre-1.1.0+26.3.jar`. Il refuse un tag qui ne correspond pas à `gradle.properties`.
+   Le workflow `release.yml` compile le mod et crée la [release GitHub](https://github.com/ymauray/minecraft-drone-de-cuivre/releases) avec le jar, par exemple `dronecuivre-1.1.0+26.3.jar`. Il refuse un tag qui ne correspond pas à `gradle.properties`.
 4. **Publier sur Modrinth**, à la main : nouvelle version du projet, avec
    - le fichier `dronecuivre-X.Y.Z+26.3.jar` de la release (pas le jar `-sources`) ;
    - le numéro de version `X.Y.Z+26.3` ;
