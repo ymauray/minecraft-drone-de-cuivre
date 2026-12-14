@@ -45,7 +45,7 @@ With [Jade](https://modrinth.com/mod/jade) installed, looking at the drone shows
 
 ## Installation
 
-Requires **Fabric Loader 0.20** or newer and **Fabric API**, for Minecraft **26.4**. The mod adds a new creature, so it must be installed on the client and, in multiplayer, on the server as well.
+Requires **Fabric Loader 0.20** or newer and **Fabric API**, for Minecraft **26.3** and **26.4**. The mod adds a new creature, so it must be installed on the client and, in multiplayer, on the server as well.
 
 The mod is translated into English and French.
 
@@ -102,7 +102,7 @@ Avec [Jade](https://modrinth.com/mod/jade), viser le drone affiche le temps avan
 
 ## Installation
 
-Il faut **Fabric Loader 0.20** ou plus récent et **Fabric API**, pour Minecraft **26.4**. Le mod ajoute une créature : il s'installe sur le client et, en multijoueur, aussi sur le serveur.
+Il faut **Fabric Loader 0.20** ou plus récent et **Fabric API**, pour Minecraft **26.3** et **26.4**. Le mod ajoute une créature : il s'installe sur le client et, en multijoueur, aussi sur le serveur.
 
 Le mod est traduit en français et en anglais.
 
