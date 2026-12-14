@@ -24,7 +24,7 @@ body:
     attributes:
       label: Versions
       description: Drone de cuivre, Minecraft, Fabric Loader, Fabric API (et Jade s'il est installé)
-      placeholder: Drone de cuivre 1.0.0, Minecraft 26.3, Fabric Loader 0.20.1, Fabric API 0.167.0+26.3
+      placeholder: Drone de cuivre 1.0.1, Minecraft 26.4, Fabric Loader 0.20.1, Fabric API 0.169.4+26.4
     validations:
       required: true
   - type: dropdown

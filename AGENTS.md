@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Mod Fabric pour Minecraft 26.3 (mappings Mojang, Java 25) qui ajoute un drone de cuivre : il fait la tournée de coffres désignés à la télécommande et range leur contenu dans des coffres de cuivre. Le comportement attendu est décrit dans le `README.md`.
+Mod Fabric pour Minecraft 26.4 (mappings Mojang, Java 25) qui ajoute un drone de cuivre : il fait la tournée de coffres désignés à la télécommande et range leur contenu dans des coffres de cuivre. Le comportement attendu est décrit dans le `README.md`.
 
 ## Commandes
 

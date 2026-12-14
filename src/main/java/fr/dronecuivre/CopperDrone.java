@@ -3,6 +3,8 @@ package fr.dronecuivre;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -309,7 +311,7 @@ public class CopperDrone extends PathfinderMob implements ContainerUser {
 				spawnAtLocation(level, item);
 			}
 		}
-		playSound(SoundEvents.COPPER_BREAK, 1.0F, 1.2F);
+		SoundEvents.COPPER.breakSound().ifPresent(sound -> playSound(sound, 1.0F, 1.2F));
 		discard();
 	}
 
@@ -337,7 +339,7 @@ public class CopperDrone extends PathfinderMob implements ContainerUser {
 	}
 
 	@Override
-	protected void checkFallDamage(double ya, boolean onGround, BlockState onState, BlockPos pos) {
+	protected void checkFallDamage(boolean onGround, BlockState onState, BlockPos pos) {
 	}
 
 	@Override
@@ -346,12 +348,12 @@ public class CopperDrone extends PathfinderMob implements ContainerUser {
 
 	@Override
 	protected @Nullable SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.COPPER_HIT;
+		return copperSound(SoundEvents.COPPER.hitSound());
 	}
 
 	@Override
 	protected @Nullable SoundEvent getDeathSound() {
-		return SoundEvents.COPPER_BREAK;
+		return copperSound(SoundEvents.COPPER.breakSound());
 	}
 
 	// ---------------------------------------------------------------- sauvegarde
@@ -380,5 +382,10 @@ public class CopperDrone extends PathfinderMob implements ContainerUser {
 		home = input.read("dronecuivre_home", BlockPos.CODEC).orElse(null);
 		tour.setCooldown(input.getIntOr("dronecuivre_cooldown", DroneTour.TOUR_INTERVAL));
 		tour.setStartIndex(input.getIntOr("dronecuivre_start", 0));
+	}
+
+	/** Un son de la famille « bloc de cuivre » ; vide seulement si un pack de données l'a retiré. */
+	private static @Nullable SoundEvent copperSound(Optional<Holder<SoundEvent>> sound) {
+		return sound.map(Holder::value).orElse(null);
 	}
 }
