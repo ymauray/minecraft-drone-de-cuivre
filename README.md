@@ -5,7 +5,7 @@
 [![Release](https://img.shields.io/github/v/release/ymauray/minecraft-drone-de-cuivre)](https://github.com/ymauray/minecraft-drone-de-cuivre/releases)
 [![repocheck](https://img.shields.io/badge/repocheck%201.3.0-100%2F100-brightgreen)](https://github.com/ymauray/repocheck)
 
-Mod Fabric pour Minecraft 26.3. Un drone de cuivre fait la tournée de vos coffres et rapporte tout leur contenu dans des coffres de cuivre. Les golems de cuivre peuvent ensuite trier ces coffres, comme d'habitude.
+Mod Fabric pour Minecraft 26.4. Un drone de cuivre fait la tournée de vos coffres et rapporte tout leur contenu dans des coffres de cuivre. Les golems de cuivre peuvent ensuite trier ces coffres, comme d'habitude.
 
 Il a été pensé pour vider les coffres que les golems fermiers remplissent dans les champs, mais il marche avec n'importe quel coffre.
 
@@ -43,9 +43,9 @@ Autres commandes :
 
 ## Installation
 
-Il faut **Fabric Loader 0.20** ou plus récent et **Fabric API**, pour Minecraft **26.3**. [Jade](https://modrinth.com/mod/jade) est facultatif. Le mod ajoute une créature : il s'installe sur le client et, en multijoueur, aussi sur le serveur.
+Il faut **Fabric Loader 0.20** ou plus récent et **Fabric API**, pour Minecraft **26.4**. [Jade](https://modrinth.com/mod/jade) est facultatif. Le mod ajoute une créature : il s'installe sur le client et, en multijoueur, aussi sur le serveur.
 
-Téléchargez le jar `dronecuivre-X.Y.Z+26.3.jar` (pas le `-sources`) sur la [page des releases](https://github.com/ymauray/minecraft-drone-de-cuivre/releases) et placez-le dans le dossier `mods` de votre instance.
+Téléchargez le jar `dronecuivre-X.Y.Z+26.4.jar` (pas le `-sources`) sur la [page des releases](https://github.com/ymauray/minecraft-drone-de-cuivre/releases) et placez-le dans le dossier `mods` de votre instance.
 
 Le mod est traduit en français et en anglais.
 
@@ -57,12 +57,12 @@ Il faut Java 25.
 ./gradlew build
 ```
 
-Le jar se trouve dans `build/libs/`, par exemple `dronecuivre-1.0.0+26.3.jar` : la version du mod, puis celle de Minecraft visée.
+Le jar se trouve dans `build/libs/`, par exemple `dronecuivre-1.0.1+26.4.jar` : la version du mod, puis celle de Minecraft visée.
 
 ## Intégration continue et releases
 
 - **CI** (`.github/workflows/ci.yml`) : à chaque push sur `main` et à chaque pull request, GitHub Actions compile le mod avec `./gradlew build` sous Java 25 et garde le jar en artefact. Les tests en jeu (un serveur lancé avec `./gradlew runServer`) se font à la main : la CI ne les lance pas.
-- **Release** (`.github/workflows/release.yml`) : pousser un tag `vX.Y.Z` compile le mod et crée la release GitHub avec les jars joints. Le tag doit correspondre à `version` dans `gradle.properties`, sans le suffixe de Minecraft : `v1.0.0` publie `dronecuivre-1.0.0+26.3.jar`.
+- **Release** (`.github/workflows/release.yml`) : pousser un tag `vX.Y.Z` compile le mod et crée la release GitHub avec les jars joints. Le tag doit correspondre à `version` dans `gradle.properties`, sans le suffixe de Minecraft : `v1.0.0` publie `dronecuivre-1.0.1+26.4.jar`.
 - **Modrinth** : la publication sur Modrinth est manuelle, hors de ce dépôt. Le texte de la page est dans [`docs/modrinth.md`](docs/modrinth.md). La procédure complète est dans [« Publier une version »](CONTRIBUTING.md#publier-une-version).
 - **Dependabot** propose chaque semaine les mises à jour de Gradle et des actions.
 

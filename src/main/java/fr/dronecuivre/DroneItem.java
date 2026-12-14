@@ -28,7 +28,7 @@ public class DroneItem extends Item {
 		drone.snapTo(pos.getX() + 0.5, pos.getY() + 0.25, pos.getZ() + 0.5, yaw, 0.0F);
 		drone.setHome(pos);
 		level.addFreshEntity(drone);
-		drone.playSound(SoundEvents.COPPER_PLACE, 1.0F, 1.2F);
+		SoundEvents.COPPER.placeSound().ifPresent(sound -> drone.playSound(sound, 1.0F, 1.2F));
 		context.getItemInHand().consume(1, context.getPlayer());
 		return InteractionResult.SUCCESS;
 	}
