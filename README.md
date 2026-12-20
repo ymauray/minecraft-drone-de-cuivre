@@ -27,7 +27,17 @@ Un second clic droit sur un coffre le retire. Tant que vous tenez la télécomma
 
 Le drone part en tournée toutes les 2 minutes de jeu. Il vide chaque coffre dans sa soute (27 cases), puis range tout dans les dépôts en commençant par le premier. Si sa soute est pleine en cours de route, il va d'abord la vider, puis il revient. Entre deux tournées, il attend au-dessus du premier dépôt.
 
-Autres commandes :
+### Afficher le temps restant sur un panneau
+
+Faites un clic droit avec la télécommande sur un panneau, posé, mural ou suspendu. La face cliquée affiche le temps avant la prochaine tournée, « En tournée », ou « Pas de tournée » s'il manque un coffre à vider ou un dépôt.
+
+- Le texte de cette face est remplacé. L'autre face n'est pas touchée, ni la couleur ni l'encre luisante.
+- La première ligne est le nom du drone : une étiquette permet de distinguer plusieurs drones.
+- Un second clic droit dissocie le panneau. Il garde son dernier texte et se modifie de nouveau à la main.
+- Un drone peut avoir plusieurs panneaux, mais un panneau ne suit qu'un drone : le dernier associé.
+- Comme le drone, le panneau ne change que dans les chunks chargés.
+
+### Autres commandes
 
 - Clic droit dans le vide avec la télécommande : le résumé de la tournée et le temps avant le prochain départ.
 - Clic droit sur le drone avec sa télécommande : départ immédiat.
@@ -57,12 +67,12 @@ Il faut Java 25.
 ./gradlew build
 ```
 
-Le jar se trouve dans `build/libs/`, par exemple `dronecuivre-1.0.1+26.4.jar` : la version du mod, puis celle de Minecraft visée.
+Le jar se trouve dans `build/libs/`, par exemple `dronecuivre-1.1.0+26.4.jar` : la version du mod, puis celle de Minecraft visée.
 
 ## Intégration continue et releases
 
 - **CI** (`.github/workflows/ci.yml`) : à chaque push sur `main` et à chaque pull request, GitHub Actions compile le mod avec `./gradlew build` sous Java 25 et garde le jar en artefact. Les tests en jeu (un serveur lancé avec `./gradlew runServer`) se font à la main : la CI ne les lance pas.
-- **Release** (`.github/workflows/release.yml`) : pousser un tag `vX.Y.Z` compile le mod et crée la release GitHub avec les jars joints. Le tag doit correspondre à `version` dans `gradle.properties`, sans le suffixe de Minecraft : `v1.0.0` publie `dronecuivre-1.0.1+26.4.jar`.
+- **Release** (`.github/workflows/release.yml`) : pousser un tag `vX.Y.Z` compile le mod et crée la release GitHub avec les jars joints. Le tag doit correspondre à `version` dans `gradle.properties`, sans le suffixe de Minecraft : `v1.1.0` publie `dronecuivre-1.1.0+26.4.jar`.
 - **Modrinth** : la publication sur Modrinth est manuelle, hors de ce dépôt. Le texte de la page est dans [`docs/modrinth.md`](docs/modrinth.md). La procédure complète est dans [« Publier une version »](CONTRIBUTING.md#publier-une-version).
 - **Dependabot** propose chaque semaine les mises à jour de Gradle et des actions.
 
