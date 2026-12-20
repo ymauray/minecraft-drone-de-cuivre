@@ -15,10 +15,11 @@ Il n'y a pas de tests automatisés. Un changement de comportement se vérifie en
 
 ## Architecture (`src/main/java/fr/dronecuivre/`)
 
-- `DroneCuivre` / `DroneCuivreClient` : enregistrement de l'entité, des objets, du composant qui lie la télécommande, du clic sur les coffres et du rendu.
+- `DroneCuivre` / `DroneCuivreClient` : enregistrement de l'entité, des objets, du composant qui lie la télécommande, du clic sur les coffres et les panneaux et du rendu.
 - `CopperDrone` : l'entité volante. Soute, coffres à vider et dépôts, clic droit, dégâts, sauvegarde, heure du prochain départ synchronisée au client.
 - `DroneTour` : la tournée, une machine à états (attente, vol vers un coffre, visite, dépôt), reprise au coffre suivant après une interruption.
 - `DroneFlight` : le vol (navigation de l'allay près du but, étapes à l'altitude de croisière au loin, courte traversée des blocs s'il est coincé).
+- `DroneSigns` : les panneaux associés au drone, réécrits chaque seconde ; le lien (drone, face) est enregistré dans le panneau par une donnée attachée de Fabric.
 - `DroneItem`, `RemoteItem` : le drone en objet et la télécommande.
 - `CopperDroneModel`, `CopperDroneRenderer` : le modèle, les hélices et la couche lumineuse.
 - `compat/JadePlugin` : la ligne « Prochaine tournée » dans Jade, chargée seulement si Jade est installé (dépendance `compileOnly`).

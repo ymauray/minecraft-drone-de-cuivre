@@ -2,6 +2,8 @@ package fr.dronecuivre;
 
 import java.util.UUID;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -57,6 +59,9 @@ public class DroneCuivre implements ModInitializer {
 			id("linked_drone"),
 			DataComponentType.<UUID>builder().persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC).build());
 
+	/** Le lien d'un panneau avec son drone, enregistré dans le panneau. */
+	public static final AttachmentType<DroneSigns.Link> SIGN_LINK = AttachmentRegistry.createPersistent(id("sign_link"), DroneSigns.Link.CODEC);
+
 	/** Un identifiant dans l'espace de noms du mod, par exemple {@code dronecuivre:copper_drone}. */
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
@@ -64,7 +69,7 @@ public class DroneCuivre implements ModInitializer {
 
 	/**
 	 * Donne au drone ses caractéristiques, range ses objets dans l'onglet créatif « Outils et utilitaires »
-	 * et intercepte le clic droit d'une télécommande sur un coffre, avant que celui-ci ne s'ouvre.
+	 * et intercepte le clic droit d'une télécommande sur un coffre ou un panneau, avant que celui-ci ne s'ouvre.
 	 */
 	@Override
 	public void onInitialize() {
@@ -73,6 +78,6 @@ public class DroneCuivre implements ModInitializer {
 			output.accept(DRONE_ITEM);
 			output.accept(REMOTE);
 		});
-		UseBlockCallback.EVENT.register(RemoteItem::useOnChest);
+		UseBlockCallback.EVENT.register(RemoteItem::useOnBlock);
 	}
 }

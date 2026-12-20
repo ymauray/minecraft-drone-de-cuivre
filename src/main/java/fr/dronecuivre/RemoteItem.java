@@ -15,6 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
@@ -26,6 +27,7 @@ import org.jspecify.annotations.Nullable;
  *   <li>Clic droit sur un drone : la télécommande lui est liée (elle brille). Re-clic : tournée immédiate.</li>
  *   <li>Clic droit sur un coffre : il entre dans la tournée (ou en sort). Sur un coffre de cuivre : il devient
  *       un dépôt (ou cesse de l'être).</li>
+ *   <li>Clic droit sur un panneau : il affiche le temps avant la prochaine tournée (ou cesse de l'afficher).</li>
  *   <li>Clic droit dans le vide : le résumé de la tournée.</li>
  * </ul>
  * Tant qu'on la tient, des particules marquent les coffres de la tournée (vert) et les dépôts (orange).
@@ -53,17 +55,19 @@ public class RemoteItem extends Item {
 	}
 
 	/**
-	 * Clic droit sur un coffre, appelé avant que le coffre ne s'ouvre (sinon on ouvrirait son inventaire).
-	 * Renvoie {@code PASS} pour tout ce qui n'est pas une télécommande sur un coffre.
+	 * Clic droit sur un coffre ou un panneau, appelé avant que le bloc ne réagisse (sinon on ouvrirait
+	 * l'inventaire ou l'écran d'écriture). Renvoie {@code PASS} pour tout ce qui n'est pas une télécommande
+	 * sur l'un de ces blocs. Le mode aventure ne permet pas d'écrire sur un panneau.
 	 */
-	static InteractionResult useOnChest(Player player, Level level, InteractionHand hand, BlockHitResult hit) {
+	static InteractionResult useOnBlock(Player player, Level level, InteractionHand hand, BlockHitResult hit) {
 		ItemStack stack = player.getItemInHand(hand);
 		if (!stack.is(DroneCuivre.REMOTE) || player.isSpectator()) {
 			return InteractionResult.PASS;
 		}
 		BlockPos clicked = hit.getBlockPos();
 		BlockState state = level.getBlockState(clicked);
-		if (!(state.getBlock() instanceof ChestBlock)) {
+		SignBlockEntity sign = level.getBlockEntity(clicked) instanceof SignBlockEntity found && player.mayBuild() ? found : null;
+		if (sign == null && !(state.getBlock() instanceof ChestBlock)) {
 			return InteractionResult.PASS;
 		}
 		if (!(level instanceof ServerLevel serverLevel)) {
@@ -75,7 +79,10 @@ public class RemoteItem extends Item {
 		}
 		BlockPos pos = CopperDrone.chestKey(state, clicked);
 		Component message;
-		if (state.is(BlockTags.COPPER_CHESTS)) {
+		if (sign != null) {
+			boolean added = drone.getSigns().toggle(sign, sign.getSlotPlayerIsFacing(player));
+			message = Component.translatable(added ? "message.dronecuivre.sign_added" : "message.dronecuivre.sign_removed");
+		} else if (state.is(BlockTags.COPPER_CHESTS)) {
 			boolean added = drone.toggleDepot(pos);
 			message = Component.translatable(added ? "message.dronecuivre.depot_added" : "message.dronecuivre.depot_removed", drone.getDepots().size());
 		} else {

@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>Cette classe porte la créature : sa soute de 27 cases, sa tournée (coffres à vider et dépôts),
  * le clic droit, les dégâts et la sauvegarde. Le déroulement de la tournée est dans {@link DroneTour},
- * le vol dans {@link DroneFlight}, l'affichage dans {@code CopperDroneRenderer}.
+ * le vol dans {@link DroneFlight}, les panneaux dans {@link DroneSigns}, l'affichage dans {@code CopperDroneRenderer}.
  */
 public class CopperDrone extends PathfinderMob implements ContainerUser {
 	/** La soute a la taille d'un coffre simple. */
@@ -75,6 +75,7 @@ public class CopperDrone extends PathfinderMob implements ContainerUser {
 	private @Nullable BlockPos openedChestPos;
 
 	private final DroneTour tour = new DroneTour(this);
+	private final DroneSigns signs = new DroneSigns(this);
 
 	/** Appelé par le jeu pour toute création : objet posé, commande, chargement d'une sauvegarde. */
 	public CopperDrone(EntityType<? extends PathfinderMob> type, Level level) {
@@ -132,6 +133,7 @@ public class CopperDrone extends PathfinderMob implements ContainerUser {
 		}
 		if (tickCount % 20 == 0) {
 			showRouteToRemoteHolders(level);
+			signs.update(level);
 		}
 	}
 
@@ -165,6 +167,11 @@ public class CopperDrone extends PathfinderMob implements ContainerUser {
 
 	public DroneTour getTour() {
 		return tour;
+	}
+
+	/** Les panneaux où il affiche le temps avant sa prochaine tournée. */
+	public DroneSigns getSigns() {
+		return signs;
 	}
 
 	/** Ajoute ou retire un coffre à vider ; renvoie {@code true} s'il a été ajouté. */
@@ -328,6 +335,15 @@ public class CopperDrone extends PathfinderMob implements ContainerUser {
 		dropCargo(level);
 	}
 
+	/** Récupéré ou tué (mais pas simplement déchargé) : ses panneaux sont rendus au joueur. */
+	@Override
+	public void remove(RemovalReason reason) {
+		if (reason.shouldDestroy() && level() instanceof ServerLevel level) {
+			signs.releaseAll(level);
+		}
+		super.remove(reason);
+	}
+
 	@Override
 	public boolean removeWhenFarAway(double distSqr) {
 		return false;
@@ -364,6 +380,7 @@ public class CopperDrone extends PathfinderMob implements ContainerUser {
 		cargo.storeAsItemList(output.list("dronecuivre_cargo", ItemStack.CODEC));
 		output.store("dronecuivre_sources", BlockPos.CODEC.listOf(), List.copyOf(sources));
 		output.store("dronecuivre_depots", BlockPos.CODEC.listOf(), List.copyOf(depots));
+		output.store("dronecuivre_signs", BlockPos.CODEC.listOf(), signs.getPositions());
 		if (home != null) {
 			output.store("dronecuivre_home", BlockPos.CODEC, home);
 		}
@@ -379,6 +396,7 @@ public class CopperDrone extends PathfinderMob implements ContainerUser {
 		sources.addAll(input.read("dronecuivre_sources", BlockPos.CODEC.listOf()).orElse(List.of()));
 		depots.clear();
 		depots.addAll(input.read("dronecuivre_depots", BlockPos.CODEC.listOf()).orElse(List.of()));
+		signs.setPositions(input.read("dronecuivre_signs", BlockPos.CODEC.listOf()).orElse(List.of()));
 		home = input.read("dronecuivre_home", BlockPos.CODEC).orElse(null);
 		tour.setCooldown(input.getIntOr("dronecuivre_cooldown", DroneTour.TOUR_INTERVAL));
 		tour.setStartIndex(input.getIntOr("dronecuivre_start", 0));

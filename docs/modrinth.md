@@ -31,6 +31,12 @@ It flies over buildings and terrain. Near its goal, it finds its way through ope
 
 Its side lights, eye and LED glow in the dark.
 
+## Countdown signs
+
+From version 1.1.0, for Minecraft 26.4: right-click any sign with the remote, and the side you clicked shows the time before the next route, *En route*, or *No route* if a chest to empty or a drop-off is missing. Dye and glow ink are kept. Right-click it again to unlink it: it keeps its last text, and you can edit it by hand again.
+
+A drone can have several signs. The first line is its name, so a name tag helps tell drones apart.
+
 ## Other controls
 
 - Right-click in the air with the remote: a summary of the route and the time before the next one.
@@ -87,6 +93,12 @@ Un second clic droit sur un coffre le retire. Tant que vous tenez la télécomma
 Il vole par-dessus les bâtiments et le relief. Près du but, il passe par les portes ouvertes et les fenêtres. S'il est vraiment coincé, il traverse quelques blocs.
 
 Ses feux de position, son œil et sa diode brillent dans le noir.
+
+## Panneaux
+
+À partir de la version 1.1.0, pour Minecraft 26.4 : faites un clic droit sur un panneau avec la télécommande, et la face cliquée affiche le temps avant la prochaine tournée, « En tournée », ou « Pas de tournée » s'il manque un coffre à vider ou un dépôt. La couleur et l'encre luisante sont conservées. Un second clic droit le dissocie : il garde son dernier texte et se modifie de nouveau à la main.
+
+Un drone peut avoir plusieurs panneaux. La première ligne est son nom : une étiquette aide à distinguer plusieurs drones.
 
 ## Autres commandes
 
